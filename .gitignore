@@ -1,0 +1,15 @@
+*
+!assets/
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!show.js
+!show.css
+!mark.svg
+!assets/dusk-a.webp
+!assets/dusk-b.webp
+!assets/tea-a.webp
+!assets/tea-b.webp
+!assets/desktop.webp
+!assets/mobile.webp

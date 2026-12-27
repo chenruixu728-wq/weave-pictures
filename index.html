@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="织境画图的两组实测。拖动对比灯光和物件颜色的局部修改，查看桌面及窄屏操作界面。">
+<meta name="author" content="chenruixu728-wq">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f7f4">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>织境画图 · 局部改图实测 | @chenruixu728-wq</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="show.css">
+<script src="show.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" width="35" height="35" alt="">织境画图</div>
+  <div class="tag">图片编辑 Agent</div>
+  <a class="owner" href="https://github.com/chenruixu728-wq" target="_blank" rel="noopener noreferrer">@chenruixu728-wq <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</header>
+<main>
+  <section class="demo" aria-label="修改前后对比">
+    <div id="stage">
+      <img id="after" class="shot" src="assets/dusk-b.webp" alt="改图，咖啡亭吊灯变成冰蓝色" width="1080" height="720" draggable="false" fetchpriority="high">
+      <img id="before" class="shot" src="assets/dusk-a.webp" alt="原图，咖啡亭暖灯和红杯子" width="1080" height="720" draggable="false" fetchpriority="high">
+      <span id="left" class="label">修改前</span><span id="right" class="label">修改后</span>
+      <div class="split" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="21" height="21"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+      <input aria-label="左右拖动，对比原图与改图" type="range" min="0" max="100" value="68.5" step=".1" id="slide">
+      <p hidden id="failed" role="alert">图片未加载完成，请刷新重试。</p>
+    </div>
+    <div class="tools">
+      <small><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M3 12h18M12 4v16"/></svg>左右拖动分隔线</small>
+      <div id="modes" class="modes" role="group" aria-label="对比方式">
+        <button data-mode="before" aria-pressed="false">原图</button>
+        <button data-mode="split" aria-pressed="true">对比</button>
+        <button data-mode="after" aria-pressed="false">改图</button>
+      </div>
+    </div>
+  </section>
+  <section class="story" aria-labelledby="title">
+    <nav aria-label="切换实测案例">
+      <button data-case="dusk" aria-pressed="true">01　灯光</button>
+      <button data-case="tea" aria-pressed="false">02　换色</button>
+    </nav>
+    <div aria-live="polite">
+      <h1 id="title">把暖灯改成冰蓝色</h1>
+      <p id="desc">光落在猫耳、木台和水洼里。改灯时，三处反光也要跟着变，红杯子要保留。</p>
+      <div class="brief">
+        <h2><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13a5 5 0 0 1-5 5h-5l-6 3v-6a5 5 0 0 1-1-3V8a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5ZM8 9h7M8 13h4"/></svg>实际修改指令</h2>
+        <p id="prompt">只将猫头顶的橙黄色圆球吊灯改成明亮的冰蓝色光，同时把它在猫、吧台和地面积水上的暖色照明与倒影改为相应的冷蓝色。保留红杯子，其他内容、构图、猫的姿势和原图长宽比都保持不变。</p>
+      </div>
+    </div>
+    <button id="ui" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="3"/><path d="M9 21h6m-3-3v3"/></svg>查看操作界面<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </section>
+</main>
+<footer>
+  <p>本页展示两组实际生成和修改的结果，不会发起新的绘图请求。局部修改可能带来细节变化。</p>
+  <p>© 2026 @chenruixu728-wq　仅供评审，请勿转载</p>
+</footer>
+<dialog aria-labelledby="dialog-title" id="screens">
+  <div class="top">
+    <h2 id="dialog-title">操作界面</h2>
+    <div class="modes" aria-label="选择屏幕尺寸" role="group">
+      <button data-size="desktop" aria-pressed="true">桌面</button>
+      <button data-size="mobile" aria-pressed="false">窄屏</button>
+    </div>
+    <button id="close" aria-label="关闭"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M6 18 18 6"/></svg></button>
+  </div>
+  <img id="studio" alt="织境画图工具截图，图片下方为版本记录、前后切换、按住对比和修改输入框" draggable="false">
+  <p>输入描述或导入图片后，可以接着说怎么改。用箭头切换版本，按住对比看修改前的画面。</p>
+</dialog>
+</body></html>
